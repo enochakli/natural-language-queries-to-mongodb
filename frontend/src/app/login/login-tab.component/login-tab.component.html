@@ -1,0 +1,21 @@
+<form [formGroup]="groupWithLabels.formGroup" (ngSubmit)="onSubmit.emit(groupWithLabels.formGroup)">
+  @for (formControl of getFormControls(); track formControl.label) {
+    <mat-form-field>
+      <mat-label>{{formControl.label}}</mat-label>
+      <input matInput [formControlName]="formControl.key" [type]="formControl.key === 'password' ? 'password' : 'text'" required/>
+      @if(formControl.control.invalid) {
+        <mat-error>{{errorMessage()}}</mat-error>
+      }
+    </mat-form-field>
+  }
+  <div class="action-btns">
+    <button matButton="filled" data-type="login" [disabled]="authLoading || groupWithLabels.formGroup.invalid">
+      <div class="auth-btn">
+        {{submitLabel}}
+        @if(authLoading) {
+          <mat-spinner [diameter]="24"/>
+        }
+      </div>
+    </button>
+  </div>
+</form>

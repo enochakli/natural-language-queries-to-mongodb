@@ -1,0 +1,11 @@
+:host {
+    display: block;
+}
+
+.load-spinner {
+    margin: 6px auto 6px auto;
+}
+
+.new-query-btn {
+    width: 100%;
+}

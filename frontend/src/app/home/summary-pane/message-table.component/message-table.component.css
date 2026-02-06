@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+table {
+    max-width: 800px;
+    overflow-x: auto;
+}

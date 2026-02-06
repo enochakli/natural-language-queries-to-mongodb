@@ -1,0 +1,22 @@
+<div class="login-container">
+  <div class="login-box">
+    <mat-tab-group>
+      <mat-tab label="Login" [disabled]="authLoading$ | async">
+        <app-login-tab
+          [groupWithLabels]="loginForm"
+          [authLoading]="authLoading$ | async"
+          submitLabel="Login"
+          (onSubmit)="login($event)"
+          />
+      </mat-tab>
+      <mat-tab label="Sign Up" [disabled]="authLoading$ | async">
+        <app-login-tab
+          [groupWithLabels]="signupForm"
+          [authLoading]="authLoading$ | async"
+          submitLabel="Sign Up"
+          (onSubmit)="signUp($event)"
+          />
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>

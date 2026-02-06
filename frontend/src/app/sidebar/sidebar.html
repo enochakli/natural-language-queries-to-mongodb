@@ -1,0 +1,26 @@
+<span class="chat-header" matSubheader>Chats</span>
+<mat-divider/>
+<div class="chat-list">
+  @for (chat of (chats$ | async); track chat.id) {
+    <app-sidebar-list-item
+      [chat]="chat"
+      (onRenameChat)="renameChat(chat, $event)"
+      (onDeleteChat)="deleteChat(chat)"
+      (onChatSelected)="selectChat(chat)"
+    />
+    <mat-divider/>
+  } @empty {
+    @if(!(loading$ | async)) {
+      <span matSubheader>
+        No chats to show! Why not start by creating one?
+      </span>
+    }
+  }
+  @if(loading$ | async) {
+    <mat-spinner class="load-spinner" [diameter]="32"/>
+  }
+  <button matButton class="new-query-btn" (click)="newChat()">
+    <mat-icon>add</mat-icon>
+    <span>New Query</span>
+  </button>
+</div>

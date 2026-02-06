@@ -1,0 +1,22 @@
+:host {
+    display: block;
+}
+
+.account-name {
+    display: block;
+    text-align: right;
+    width: calc(100% - 12px);
+    font-size: 12pt;
+    margin-top: 6px;
+    margin-bottom: 12px;
+}
+
+.header {
+    display: flex;
+}
+
+.header-title {
+    text-align: center;
+    flex: 1;
+    margin-right: 40px;
+}

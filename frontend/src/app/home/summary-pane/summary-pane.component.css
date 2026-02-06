@@ -1,0 +1,59 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+h1 {
+    text-align: center;
+}
+
+.summary-pane-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.summary-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.message {
+    display: flex;
+    flex-direction: row-reverse;
+    margin-bottom: 12px;
+}
+
+.message.user {
+    flex-direction: row;
+}
+
+.message .spacer {
+    margin-right: 25%;
+    flex: 1;
+}
+
+.msg-thinking {
+    font-style: italic;
+}
+
+.model-header {
+    text-align: center;
+    margin: 6px 0;
+}
+
+mat-hint {
+    cursor: pointer;
+}
+
+mat-hint:hover {
+    background-color: #00000022;
+    text-decoration: underline;
+}
+
+app-message-table {
+    max-width: 800px;
+    overflow-x: auto;
+}

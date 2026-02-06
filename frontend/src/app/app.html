@@ -1,0 +1,10 @@
+<app-header (onToggleSideNav)="toggleSidenav()"/>
+
+<mat-sidenav-container>
+  <mat-sidenav #sidenav mode="side" [(opened)]="sidenavOpen">
+    <app-sidebar />
+  </mat-sidenav>
+  <mat-sidenav-content class="content">
+    <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>

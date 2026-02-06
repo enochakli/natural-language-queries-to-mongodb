@@ -1,0 +1,28 @@
+<div class="output-pane-container">
+  <h1>Output</h1>
+  <div class="output-messages" #messagesContainer>
+    @for (queryOutput of queryOutputs$ | async; track $index) {
+      <div class="message">
+        <app-message [fromUser]="true">
+          <p class="user-query">
+            {{queryOutput.userQuery}}
+          </p>
+          <p class="raw-query">
+            {{queryOutput.rawQuery}}
+          </p>
+          <!-- <table mat-table [dataSource]="queryOutput.dataSource">
+            @for (column of queryOutput.columns; track $index) {
+              <ng-container [matColumnDef]="column">
+                <th mat-header-cell *matHeaderRowDef>{{column}}</th>
+                <td mat-cell *matCellDef="let element">{{element[column]}}</td>
+              </ng-container>
+            }
+
+            <tr mat-header-row *matHeaderRowDef="queryOutput.columns"></tr>
+            <tr mat-row *matRowDef="let row; columns: queryOutput.columns;"></tr>
+          </table> -->
+        </app-message>
+      </div>
+    }
+  </div>
+</div>

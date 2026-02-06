@@ -1,0 +1,22 @@
+:host {
+    display: block;
+}
+
+form {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.action-btns {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 6px;
+    margin-bottom: 6px;
+}
+
+.auth-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}

@@ -1,0 +1,27 @@
+<mat-toolbar class="header">
+  @if (identity$ | async) {
+    <button matIconButton (click)="toggleSideNav()">
+      <mat-icon>menu</mat-icon>
+    </button>
+  }
+
+  <span class="header-title">{{currentChat$ | async}}</span>
+
+  @if (identity$ | async) {
+    <button matMiniFab [matMenuTriggerFor]="accountMenu">
+      @if(authLoading$ | async) {
+        <mat-spinner [diameter]="24"/>
+      } @else {
+        {{((identity$ | async) ?? 'A')[0]}}
+      }
+    </button>
+  }
+</mat-toolbar>
+
+<mat-menu class="account-menu" #accountMenu="matMenu">
+  <span class="account-name">{{identity$ | async}}</span>
+  <button mat-menu-item [disabled]="authLoading$ | async" (click)="logout()">
+    <mat-icon>logout</mat-icon>
+    <span>Log Out</span>
+  </button>
+</mat-menu>

@@ -1,0 +1,44 @@
+<div class="summary-pane-container">
+    <!-- <h1>Summary</h1> -->
+  <div class="summary-messages" #messagesContainer>
+    @for (message of messages$ | async; track $index) {
+      <div class="message" [class.user]="message.user">
+        <div class="spacer"></div>
+        <app-message [fromUser]="message.user">
+          <app-message-table [messageContent]="message.content"/>
+        </app-message>
+      </div>
+    }
+    @if(isThinking$ | async) {
+      <div class="message">
+        <div class="spacer"></div>
+        <app-message [fromUser]="false">
+          <span class="msg-thinking">Thinking...</span>
+          <mat-progress-bar mode="indeterminate"/>
+        </app-message>
+      </div>
+    }
+  </div>
+  <mat-form-field>
+    <input matInput placeholder="Send prompt..." [(ngModel)]="userMessageText" (keypress)="onKeyPress($event)" [disabled]="(loading$ | async) ?? true"/>
+    <button matSuffix matIconButton [matMenuTriggerFor]="modelMenu">
+      <mat-icon>more_horiz</mat-icon>
+    </button>
+    <button matSuffix matIconButton (click)="sendMessage()" [disabled]="!userMessageText || (loading$ | async)">
+      <mat-icon>send</mat-icon>
+    </button>
+    <mat-hint [matMenuTriggerFor]="modelMenu">{{selectedModel.label}}</mat-hint>
+  </mat-form-field>
+</div>
+
+<mat-menu #modelMenu="matMenu">
+  <h3 class="model-header">Selected Model</h3>
+  @for (model of models; track model.value) {
+    <button mat-menu-item (click)="selectedModel = model">
+      @if(selectedModel.value === model.value) {
+        <mat-icon>check</mat-icon>
+      }
+      {{model.label}}
+    </button>
+  }
+</mat-menu>

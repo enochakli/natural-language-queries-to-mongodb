@@ -1,0 +1,42 @@
+:host {
+    display: block;
+    height: 100%;
+}
+
+h1 {
+    text-align: center;
+}
+
+.output-pane-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.output-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding-top: 12px;
+    padding-bottom: calc(12px + 77px);
+}
+
+.message {
+    margin-bottom: 12px;
+}
+
+.message .spacer {
+    margin-right: 25%;
+    flex: 1;
+}
+
+.user-query {
+    margin: 0;
+    text-align: center;
+    text-decoration: underline;
+    margin-bottom: 12px;
+}
+
+.raw-query {
+    margin: 0;
+    white-space-collapse: preserve;
+}

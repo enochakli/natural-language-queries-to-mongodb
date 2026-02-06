@@ -1,0 +1,19 @@
+@if(message.length === 1) {
+  <span>{{message[0]}}</span>
+} @else {
+  <table>
+    <tr>
+      @for (key of keys; track $index) {
+        <th>{{key}}</th>
+      }
+    </tr>
+
+    @for(row of message; track $index) {
+      <tr>
+        @for(col of keys; track $index) {
+          <th>{{row[col]}}</th>
+        }
+      </tr>
+    }
+  </table>
+}

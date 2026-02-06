@@ -1,0 +1,55 @@
+<div class="sidebar-item" [class.selected]="isSelected$ | async">
+  <div class="sidebar-item-content" matRipple [matRippleDisabled]="isEditing" [class.editing]="isEditing" (click)="selectChat()">
+    @if(isEditing) {
+      <mat-form-field>
+        <input
+          matInput
+          [placeholder]="chat.title"
+          [formControl]="chatName"
+          (blur)="updateErrorMessage()"
+          required
+        />
+        @if(chatName.invalid) {
+          <mat-error>{{errorMessage()}}</mat-error>
+        }
+      </mat-form-field>
+      <button matIconButton (click)="cancelEditing()">
+        <mat-icon>close</mat-icon>
+      </button>
+      @if(loading$ | async) {
+        <mat-spinner [diameter]="24"/>
+      } @else {
+        <button matIconButton (click)="confirmEdit()" [disabled]="!chatName.valid || chatName.value === chat.title || (loading$ | async)">
+          <mat-icon>check</mat-icon>
+        </button>
+      }
+    } @else {
+      <span>{{chat.title}}</span>
+    }
+  </div>
+
+  @if(!isEditing) {
+    @if(loading$ | async) {
+      <mat-spinner class="menu-spinner" [diameter]="24"/>
+    } @else {
+      <button matIconButton [matMenuTriggerFor]="menu">
+        <mat-icon>{{icon}}</mat-icon>
+      </button>
+    }
+  }
+</div>
+
+<mat-menu #menu="matMenu">
+  <!-- <button mat-menu-item>
+    <mat-icon>download</mat-icon>
+    <span>Download Database</span>
+  </button> -->
+  <button mat-menu-item (click)="isEditing = true" [disabled]="loading$ | async">
+    <mat-icon>edit</mat-icon>
+    <span>Rename</span>
+  </button>
+  <button mat-menu-item (click)="onDeleteChat.emit()" [disabled]="loading$ | async">
+    <mat-icon>delete</mat-icon>
+    <span>Delete</span>
+  </button>
+</mat-menu>

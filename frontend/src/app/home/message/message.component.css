@@ -1,0 +1,11 @@
+:host {
+    display: block;
+}
+
+.message-card {
+    padding: 9px;
+}
+
+.message-card.user {
+    background-color: var(--mat-sys-primary-container);
+}

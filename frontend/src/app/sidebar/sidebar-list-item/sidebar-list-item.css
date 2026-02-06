@@ -1,0 +1,44 @@
+:host {
+    display: block;
+}
+
+.sidebar-item {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.sidebar-item-content {
+    flex: 1;
+    cursor: pointer;
+    padding: 12px;
+    padding-left: 24px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sidebar-item-content.editing {
+    cursor: unset;
+}
+
+.sidebar-item-content.editing button {
+    margin-bottom: 22px;
+    margin-right: 0px;
+}
+
+.selected {
+    background-color: #eeeeee;
+    text-decoration: underline;
+}
+
+.menu-spinner {
+    margin-right: 20px;
+}
+
+.sidebar-item button,
+.sidebar-item div mat-icon {
+    margin-right: 12px;
+}
+

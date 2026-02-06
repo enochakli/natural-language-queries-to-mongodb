@@ -1,0 +1,41 @@
+<div class="home-page">
+  @if((currentChat$ | async) != undefined) {
+    @if((currentChat$ | async)?.hasDataset) {
+      @if((currentChat$ | async)?.messages != null) {
+        <app-summary-pane class="home-pane"/>
+        <!-- <mat-divider [vertical]="true"/>
+        <app-output-pane class="home-pane"/> -->
+      } @else {
+        <div class="loading-indicator">
+          <mat-spinner/>
+        </div>
+      }
+    } @else {
+      <div class="upload-card-container">
+        <mat-card class="upload-card">
+          <mat-card-header>
+            <mat-card-title>Upload CSV</mat-card-title>
+          </mat-card-header>
+
+          <mat-card-content>
+            <form [formGroup]="form" (ngSubmit)="submitForm()">
+              <input type="file" name="dataset" accept=".csv" (change)="onFilePicked($event)"/>
+              <mat-card-actions>
+                <button matButton [disabled]="form.invalid || (loading$ | async)">
+                  @if(loading$ | async) {
+                    <mat-spinner [diameter]="24"/>
+                  } @else {
+                    <mat-icon>upload</mat-icon>
+                  }
+                  <span>UPLOAD</span>
+                </button>
+              </mat-card-actions>
+            </form>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    }
+  } @else {
+    <span>Create or select a chat from the side panel to get started</span>
+  }
+</div>
